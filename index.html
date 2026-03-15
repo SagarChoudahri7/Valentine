@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>For Yashiki ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+
+body{
+margin:0;
+font-family:Arial, Helvetica, sans-serif;
+background:linear-gradient(135deg,#ff758c,#ff7eb3);
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+color:white;
+overflow:hidden;
+text-align:center;
+}
+
+h1{
+font-size:40px;
+margin-bottom:10px;
+}
+
+h2{
+margin-bottom:30px;
+}
+
+button{
+padding:14px 28px;
+font-size:20px;
+margin:10px;
+border:none;
+border-radius:10px;
+cursor:pointer;
+}
+
+#yes{
+background:#ff0055;
+color:white;
+}
+
+#no{
+background:white;
+color:black;
+position:relative;
+}
+
+.heart{
+position:absolute;
+animation:float 6s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(0);opacity:1;}
+100%{transform:translateY(-800px);opacity:0;}
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>Hey Yashiki ❤️</h1>
+<h2>Will you be my Valentine? 💌</h2>
+
+<button id="yes" onclick="yesClick()">Yes 😍</button>
+<button id="no" onmouseover="moveButton()">No 😅</button>
+
+<script>
+
+function yesClick(){
+document.body.innerHTML = `
+<h1>Yay Yashiki ❤️</h1>
+<h2>You just made my day!</h2>
+<p>I promise lots of smiles 😊</p>
+<p>Happy Valentine's Day 💖</p>
+`;
+}
+
+function moveButton(){
+let button = document.getElementById("no");
+let x = Math.random()*window.innerWidth;
+let y = Math.random()*window.innerHeight;
+
+button.style.position="absolute";
+button.style.left=x+"px";
+button.style.top=y+"px";
+}
+
+function hearts(){
+let heart=document.createElement("div");
+heart.classList.add("heart");
+heart.innerHTML="❤️";
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=(Math.random()*20+20)+"px";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},6000);
+}
+
+setInterval(hearts,300);
+
+</script>
+
+</body>
+</html>
